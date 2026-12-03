@@ -58,6 +58,7 @@ input.ei[type=number]{font:inherit;font-family:inherit;font-size:14px;line-heigh
 svg{display:block;width:100%;height:auto}
 svg text{font-family:var(--mono);font-size:12px;fill:var(--muted)}
 svg .tick{stroke:var(--line);stroke-width:1}
+svg .tick2{stroke:var(--line);stroke-width:.5;opacity:.5}
 svg .b1{fill:var(--bar1)} svg .b2{fill:var(--bar2)}
 svg .l1{stroke:var(--bar1)} svg .l2{stroke:var(--bar2)}
 svg .sel{fill:var(--sel)}
