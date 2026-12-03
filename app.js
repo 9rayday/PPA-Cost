@@ -136,10 +136,21 @@
       }
       p.forEach(function(q){svg+='<circle cx="'+q.x+'" cy="'+q.y+'" r="3.5" class="'+(ki?'b2':'b1')+'"'+(q.fc?' style="fill:var(--card);stroke:var(--'+(ki?'bar2':'bar1')+');stroke-width:2"':' style="stroke:var(--card);stroke-width:1.5"')+'/>'});
     });
+    S.forEach(function(s,i){
+      var c=L+(i+0.5)*sw,sx=c-bw/2-1,dx=c+bw/2+1,hs=isFinite(s.sup),hd=isFinite(s.dem);
+      if(!hs&&!hd)return;
+      var supUp=!hd||(hs&&s.sup>=s.dem),g='<g class="pl'+(s.key===(view==='month'?sel:selY)?' cur':'')+'" data-k="'+s.key+'">';
+      if(hs)g+='<text class="v1" x="'+sx+'" y="'+(supUp?Y(s.sup)-8:Y(s.sup)+16)+'" text-anchor="middle">'+fmt(s.sup)+'</text>';
+      if(hd)g+='<text class="v2" x="'+dx+'" y="'+(supUp?Y(s.dem)+16:Y(s.dem)-8)+'" text-anchor="middle">'+fmt(s.dem)+'</text>';
+      svg+=g+'</g>';
+    });
     S.forEach(function(s,i){svg+='<rect class="hit" data-key="'+s.key+'" x="'+(L+i*sw)+'" y="'+T+'" width="'+sw+'" height="'+(ph+B)+'"/>'});
     svg+='</svg>';
     var el=$('chart');el.innerHTML=svg;
-    Array.prototype.forEach.call(el.querySelectorAll('.hit'),function(r){r.onclick=function(){
+    Array.prototype.forEach.call(el.querySelectorAll('.hit'),function(r){
+      var g=el.querySelector('.pl[data-k="'+r.getAttribute('data-key')+'"]');
+      if(g){r.onmouseenter=function(){g.classList.add('on')};r.onmouseleave=function(){g.classList.remove('on')}}
+      r.onclick=function(){
       var k=r.getAttribute('data-key');
       if(view==='month'){sel=k;renderChart();renderEntry();return}
       selY=k;viewYear=parseInt(k,10);view='month';sel=viewYear===CY?mkey(CY,CM):k+'-01';setView();refresh()}});

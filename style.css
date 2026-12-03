@@ -65,6 +65,10 @@ svg .sel{fill:var(--sel)}
 svg .fcb{fill:none;stroke-width:1.5;stroke-dasharray:4 3}
 svg .f1{stroke:var(--bar1)} svg .f2{stroke:var(--bar2)}
 svg .hit{fill:transparent;cursor:pointer}
+svg .pl{display:none;pointer-events:none}
+svg .pl.on,svg .pl.cur{display:inline}
+svg .pl text{font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+svg text.v1{fill:var(--bar1)} svg text.v2{fill:var(--bar2)}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
 .legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;border-radius:2px}
 .entry{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:stretch}
