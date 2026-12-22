@@ -112,7 +112,7 @@
     else{mn=160;mx=220}
     var ph=H-T-B,Y=function(v){return T+ph-(v-mn)/(mx-mn)*ph};
     var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="체결 단가 추이">';
-    for(var v=mn;v<=mx;v+=2){var y=Y(v);if(v%10)svg+='<line class="tick2" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/>';else svg+='<line class="tick" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(L-5)+'" y="'+(y+3)+'" text-anchor="end">'+v+'</text>'}
+    for(var v=mn;v<=mx;v+=2){var y=Y(v);if(v%10)svg+='<line class="tick2" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/>';else svg+='<line class="tick" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text class="yl" x="'+(L-5)+'" y="'+(y+3)+'" text-anchor="end">'+v+'</text>'}
     var bw=Math.min(sw*0.3,22),pts={sup:[],dem:[]};
     S.forEach(function(s,i){
       var c=L+(i+0.5)*sw,sx=c-bw/2-1,dx=c+bw/2+1;
