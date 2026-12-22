@@ -59,6 +59,8 @@ svg{display:block;width:100%;height:auto}
 svg text{font-family:var(--mono);font-size:12px;fill:var(--muted)}
 svg .tick{stroke:var(--line);stroke-width:1}
 svg .tick2{stroke:var(--line);stroke-width:.5;opacity:.5}
+/* 세로축 단가 숫자(160, 170 ... 200)만 굵게 */
+svg text.yl{font-weight:700}
 svg .b1{fill:var(--bar1)} svg .b2{fill:var(--bar2)}
 svg .l1{stroke:var(--bar1)} svg .l2{stroke:var(--bar2)}
 svg .sel{fill:var(--sel)}
